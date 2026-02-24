@@ -8,13 +8,16 @@ function convert() {
         echo "Dest repo doesn't exist"
         exit 1
     fi
-    
+
     if ! cd "$START/Girellu/Releases/Mods/Arch Cars Public/ARCH_CARS/content/cars" ; then
         echo "Skipping conversion, directory missing"
         cd "$START"
         return
     fi
-    
+
+    # must clear existing cars first, since there was a rename at one point
+    (cd "$DEST" && rm -rf * || true)
+
     for dir in */; do
         CAR=${dir%/}
         ACD=$dir/data.acd
